@@ -23,3 +23,5 @@ create_bom_csv.py
 create_invalid_encoding.py
 email_practice.py
 pandas_practice.py
+
+!.env.example
