@@ -1,0 +1,36 @@
+
+name: Backend Tests
+
+# When should GitHub run these tests?
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+# Tasks GitHub must perform
+jobs:
+  test:
+    name: Run Pytest
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download our GitHub repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Step 3: Install backend dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "fastapi[standard]" pandas python-multipart pytest httpx python-dotenv
+
+      # Step 4: Execute all backend tests
+      - name: Run tests
+        run: python -m pytest -v
