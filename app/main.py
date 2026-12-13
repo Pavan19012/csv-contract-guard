@@ -131,7 +131,7 @@ async def upload_csv(file: UploadFile = File(...)):
     if len(contents) > MAX_FILE_SIZE:
         raise HTTPException(
             status_code=status.HTTP_413_CONTENT_TOO_LARGE,
-            detail="File size exceeds the maximum limit of 10 MB."
+            detail=f"File size exceeds the maximum limit of {MAX_FILE_SIZE / (1024 * 1024):g} MB."
         )
 
     # STEP 3: Reject empty files
@@ -204,3 +204,5 @@ async def upload_csv(file: UploadFile = File(...)):
     response.update(response_data)
 
     return response
+
+

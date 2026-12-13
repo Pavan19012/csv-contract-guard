@@ -1,6 +1,7 @@
 
 from fastapi.testclient import TestClient
 from app.main import app
+from app.config import MAX_FILE_SIZE
 
 client = TestClient(app)
 
@@ -246,7 +247,7 @@ def test_upload_non_csv_file():
 # TEST 13: Reject oversized CSV
 def test_upload_large_file():
 
-    large_content = b"a" * (10 * 1024 * 1024 + 1)
+    large_content = b"a" * (MAX_FILE_SIZE + 1)
 
     response = client.post(
         "/upload",
@@ -257,7 +258,7 @@ def test_upload_large_file():
 
     assert response.status_code == 413
     assert response.json()["message"] == (
-        "File size exceeds the maximum limit of 10 MB."
+        f"File size exceeds the maximum limit of {MAX_FILE_SIZE / (1024 * 1024):g} MB."
     )
 
 
@@ -309,3 +310,4 @@ def test_upload_invalid_encoding():
         "CSV file encoding is invalid. Please upload a UTF-8 encoded CSV file."
     )
     assert result["data"] is None
+
