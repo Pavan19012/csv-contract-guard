@@ -229,3 +229,23 @@ def test_validate_complete_csv_with_invalid_email():
             {"row": 2, "value": "rahul@"}
         ]
     }
+
+
+# TEST 14: Missing age values should not be reported as invalid types
+def test_validate_data_types_excludes_missing_age():
+
+    data = {
+        "name": ["Rahul", "Priya", "Aman"],
+        "age": ["", "abc", "20.5"],
+        "email": [
+            "rahul@gmail.com",
+            "priya@gmail.com",
+            "aman@gmail.com"
+        ]
+    }
+
+    df = pd.DataFrame(data)
+
+    result = validate_data_types(df)
+
+    assert result["invalid_values"]["age"] == ["abc", "20.5"]

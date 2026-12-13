@@ -30,8 +30,8 @@ def validate_columns(uploaded_columns):
     unexpected_col = up_col - all_expected_col
 
     return {
-        "missing_column": list(missing_col),
-        "unexpected_col": list(unexpected_col)
+        "missing_column": sorted(missing_col),
+        "unexpected_col": sorted(unexpected_col)
     }
 
 
@@ -87,10 +87,22 @@ def validate_data_types(df):
                 errors="coerce"
             )
 
+            # Identify missing values separately
+            blank_mask = (
+                df[column]
+                .astype("string")
+                .str.strip()
+                .eq("")
+                .fillna(False)
+            )
+
+            missing_mask = df[column].isna() | blank_mask
+
+            # Detect invalid non-integer values only
             invalid_mask = (
-                converted.isna() & df[column].notna()
-            ) | (
-                converted.notna() & (converted % 1 != 0)
+                ~missing_mask
+            ) & (
+                converted.isna() | (converted % 1 != 0)
             )
 
             invalid = df.loc[invalid_mask, column]
@@ -167,3 +179,5 @@ if __name__ == "__main__":
     result = validate(df)
 
     print(result)
+
+

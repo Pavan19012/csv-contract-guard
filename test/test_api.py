@@ -311,3 +311,21 @@ def test_upload_invalid_encoding():
     )
     assert result["data"] is None
 
+
+
+# TEST: Accept CSV headers with surrounding whitespace
+def test_upload_csv_with_whitespace_headers():
+
+    csv_content = (
+        " name , age , email \n"
+        "Rahul,20,rahul@gmail.com\n"
+        "Priya,21,priya@gmail.com\n"
+    )
+
+    response = client.post(
+        "/upload",
+        files={"file": ("students.csv", csv_content, "text/csv")}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["success"] is True

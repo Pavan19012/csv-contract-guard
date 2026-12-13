@@ -67,6 +67,10 @@ async def validation_exception_handler(
     request: Request,
     exc: RequestValidationError
 ):
+    logger.warning(
+        "Request validation failed for path: %s",
+        request.url.path
+    )
 
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
@@ -126,7 +130,10 @@ async def upload_csv(file: UploadFile = File(...)):
         )
 
     # STEP 2: Read only up to the maximum allowed size + 1 byte
-    contents = await file.read(MAX_FILE_SIZE + 1)
+    try:
+        contents = await file.read(MAX_FILE_SIZE + 1)
+    finally:
+        await file.close()
 
     if len(contents) > MAX_FILE_SIZE:
         raise HTTPException(
@@ -166,6 +173,9 @@ async def upload_csv(file: UploadFile = File(...)):
             detail="CSV file is malformed or incorrectly formatted."
         )
 
+    # Normalize CSV column names
+    df.columns = df.columns.astype(str).str.strip()
+
     # STEP 5: Validate CSV headers
     expected_columns = set(student_schema.keys())
 
@@ -204,5 +214,8 @@ async def upload_csv(file: UploadFile = File(...)):
     response.update(response_data)
 
     return response
+
+
+
 
 
