@@ -63,6 +63,22 @@ It combines a React frontend with a FastAPI backend to analyze uploaded CSV file
 | Backend Deployment | Render |
 | Frontend Deployment | Vercel |
 
+## Testing
+
+The backend is tested using **Pytest** to verify API endpoints, CSV analysis, schema validation, and error handling.
+
+- **34 automated tests** covering backend functionality.
+- Regression tests for CSV headers, missing values, and validation behaviour.
+- Automated test execution through **GitHub Actions** on every push and pull request to `master`.
+
+Run the test suite locally:
+
+```
+python -m pytest -v
+```
+
+**Continuous Integration:** GitHub Actions automatically runs the backend test suite to help ensure that new changes do not break existing functionality.
+
 ## Architecture
 
 ```mermaid
@@ -142,3 +158,6 @@ csv-contract-guard/
 ├── requirements.txt
 └── README.md
 ```
+
+
+
