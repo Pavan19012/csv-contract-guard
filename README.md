@@ -1,15 +1,18 @@
 # CSV Contract Guard
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)
-![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react)
-![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas)
-![Tests](https://img.shields.io/badge/Tests-32%20Passing-success)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
+[![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react)](https://react.dev/)
+[![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas)](https://pandas.pydata.org/)
+[![Tests](https://github.com/Pavan19012/csv-contract-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/Pavan19012/csv-contract-guard/actions/workflows/tests.yml)
 
-**CSV Contract Guard** is a full-stack CSV data quality and schema validation tool built with React, FastAPI and Pandas.
+**A full-stack CSV data quality and schema validation tool built with React, FastAPI and Pandas.**
 
-It helps identify common CSV data problems, validate uploaded files against a predefined schema, and generate a structured data quality report.
+CSV Contract Guard helps identify common data problems, validate uploaded files against a predefined schema, and generate a structured data quality report.
+
+**Live Demo:** https://csv-contract-guard.vercel.app/
+
+**Repository:** https://github.com/Pavan19012/csv-contract-guard
 
 ---
 
@@ -26,6 +29,27 @@ It helps identify common CSV data problems, validate uploaded files against a pr
 - **File Validation:** Handle empty, malformed, incorrectly encoded and oversized files.
 - **Structured API Responses:** Return consistent success and error responses.
 - **Automated Testing:** Backend functionality covered by pytest tests.
+- **Continuous Integration:** GitHub Actions automatically runs backend tests.
+
+## Live Application
+
+The application is deployed using Vercel for the frontend and Render for the backend.
+
+**Try it here:** https://csv-contract-guard.vercel.app/
+
+## Screenshots
+
+### Application Interface
+
+<!-- Add your application screenshot here -->
+
+### Data Quality Analysis
+
+<!-- Add a screenshot showing the analysis report here -->
+
+### Schema and Email Validation
+
+<!-- Add a screenshot showing validation results here -->
 
 ## Tech Stack
 
@@ -39,6 +63,9 @@ It helps identify common CSV data problems, validate uploaded files against a pr
 | CSS | Frontend styling |
 | Pytest | Automated backend testing |
 | Git & GitHub | Version control |
+| GitHub Actions | Continuous integration |
+| Render | Backend deployment |
+| Vercel | Frontend deployment |
 
 ## Architecture
 
@@ -72,16 +99,20 @@ csv-contract-guard/
 ├── frontend/
 │   ├── src/
 │   ├── public/
-│   ├── package.json
-│   └── ...
+│   └── package.json
 │
 ├── test/
 │   ├── test_api.py
 │   ├── test_analyzer.py
 │   └── test_schema.py
 │
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+│
+├── .env.example
 ├── .gitignore
-├── .env
+├── requirements.txt
 └── README.md
 ```
 
@@ -113,12 +144,12 @@ Activate it on Windows PowerShell:
 Install the backend dependencies:
 
 ```bash
-python -m pip install "fastapi[standard]" pandas python-multipart pytest httpx python-dotenv
+python -m pip install -r requirements.txt
 ```
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root using `.env.example` as a reference.
 
 ```env
 MAX_FILE_SIZE=10485760
@@ -134,7 +165,7 @@ From the project root, run:
 uvicorn app.main:app --reload
 ```
 
-The backend will be available at:
+Backend URL:
 
 ```text
 http://127.0.0.1:8000
@@ -156,7 +187,7 @@ npm install
 npm run dev
 ```
 
-The frontend will be available at:
+Frontend URL:
 
 ```text
 http://localhost:5173
@@ -178,7 +209,16 @@ Keep both the backend and frontend running while using the application.
 
 **Request:** Multipart form data containing a CSV file with the field name `file`.
 
-The API processes the uploaded file and returns a structured report containing file information, data quality results and schema validation results.
+The API processes the uploaded file and returns a structured report containing:
+
+- File summary
+- Missing values
+- Duplicate records
+- Blank rows
+- Schema validation results
+- Required field validation
+- Data type validation
+- Email validation
 
 ## Running Tests
 
@@ -188,22 +228,29 @@ Run the complete backend test suite from the project root:
 python -m pytest -v
 ```
 
-The project currently has **32 passing automated tests** covering schema validation, CSV analysis and API behavior.
+The project has **32 automated backend tests** covering schema validation, CSV analysis and API behavior.
 
-## Screenshots
+GitHub Actions automatically executes the test suite when changes are pushed to the `master` branch or a pull request targets it.
 
-Screenshots of the application will be added here.
+[View GitHub Actions](https://github.com/Pavan19012/csv-contract-guard/actions)
 
-<!-- Add application screenshots here as the project develops. -->
+## Deployment
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Source Code | GitHub |
+
+**Live Application:** https://csv-contract-guard.vercel.app/
 
 ## Future Improvements
 
-- [ ] GitHub Actions for automated testing
-- [ ] Deployment of the frontend and backend
-- [ ] Support for user-defined schemas
-- [ ] Downloadable validation reports
-- [ ] Additional data quality checks
-- [ ] Improved documentation and usage examples
+- [ ] Support for user-defined schemas.
+- [ ] Downloadable validation reports.
+- [ ] Additional data quality checks.
+- [ ] Support for larger datasets.
+- [ ] Improved visualization of data quality results.
 
 ## Contributing
 
@@ -223,4 +270,4 @@ GitHub: [@Pavan19012](https://github.com/Pavan19012)
 
 ---
 
-If you find this project useful, consider giving it a star!
+If you find this project useful, consider giving it a ⭐ on GitHub!
