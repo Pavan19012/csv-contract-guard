@@ -162,7 +162,7 @@ def validate(df):
 
 if __name__ == "__main__":
 
-    df = pd.read_csv("students_invalid_email.csv")
+    df = pd.read_csv("samples/students_invalid_email.csv")
 
     result = validate(df)
 
