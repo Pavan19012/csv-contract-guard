@@ -2,6 +2,11 @@
 import { useState } from 'react'
 import './UploadSection.css'
 
+// Use the deployed backend URL in production.
+// Fall back to localhost when running the frontend locally.
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+
 function UploadSection() {
   const [selectedFile, setSelectedFile] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -40,7 +45,7 @@ function UploadSection() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/upload',
+        `${API_BASE_URL}/upload`,
         {
           method: 'POST',
           body: formData
