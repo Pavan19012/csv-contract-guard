@@ -1,4 +1,4 @@
-# CSV Contract Guard
+﻿# CSV Contract Guard
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688.svg)](https://fastapi.tiangolo.com/)
@@ -85,8 +85,60 @@ flowchart TD
 ```text
 csv-contract-guard/
 │
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+│
 ├── app/
 │   ├── main.py
 │   ├── analyzer.py
 │   ├── schema.py
-│   ├── responses.py
+│   ├── config.py
+│   └── responses.py
+│
+├── docs/
+│   └── screenshots/
+│       ├── main-interface.png
+│       ├── data-quality-report.png
+│       ├── data-quality-report_1.2.png
+│       └── email-validation.png
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── Navbar.jsx
+│   │   ├── Navbar.css
+│   │   ├── UploadSection.jsx
+│   │   ├── UploadSection.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── samples/
+│   ├── empty.csv
+│   ├── headers_only.csv
+│   ├── malformed.csv
+│   ├── no_headers.csv
+│   ├── students.csv
+│   ├── students_blank.csv
+│   ├── students_bom.csv
+│   ├── students_dirty.csv
+│   ├── students_duplicates.csv
+│   ├── students_invalid_email.csv
+│   ├── students_invalid_encoding.csv
+│   └── students_wrong_type.csv
+│
+├── test/
+│   ├── test_analyzer.py
+│   ├── test_api.py
+│   └── test_schema.py
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
